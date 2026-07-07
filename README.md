@@ -1,169 +1,143 @@
-&lt;p align="center"&gt;
-  &lt;img src="https://img.shields.io/badge/C%2B%2B-20-blue.svg" alt="C++20"&gt;
-  &lt;img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="GPL v3"&gt;
-  &lt;img src="https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg" alt="Platforms"&gt;
-  &lt;img src="https://img.shields.io/badge/ImGui-Docking%20Branch-green.svg" alt="ImGui Docking"&gt;
-&lt;/p&gt;
+# PinOLS
 
-&lt;h1 align="center"&gt;PinOLS&lt;/h1&gt;
-&lt;p align="center"&gt;&lt;strong&gt;Professional ECU Map Editor & Binary Analysis Tool&lt;/strong&gt;&lt;/p&gt;
-&lt;p align="center"&gt;
-  A modern, high-performance replacement for discontinued tuning software.&lt;br&gt;
-  Single-file C++20. GPU-accelerated. Cross-platform. Extensible.
-&lt;/p&gt;
+![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg) ![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg) ![Platforms](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg) ![ImGui Docking](https://img.shields.io/badge/ImGui-Docking%20Branch-green.svg)
 
----
+PinOLS is an open-source ECU map editor and binary analysis tool written in modern C++ (C++20). It aims to be a fast, cross-platform, and extensible alternative to discontinued tuning software.
 
-## 🚀 Features
+## Overview
 
-| Category | Capabilities |
-|----------|-------------|
-| **Core Editing** | 16-bit binary editing, inline cell editing, undo/redo (100 levels), copy/paste with tab-separated values |
-| **Visualization** | 2D line plots with ImPlot, real-time 3D mesh renderer with orbit camera, synchronized hex editor |
-| **Map Detection** | Automatic ECU map detection (2D/3D scalars, axes, tables), map browser panel with metadata |
-| **Search** | Find by value, hex bytes, byte sequences, or absolute address — with next/previous navigation |
-| **Analysis** | File statistics, histograms, difference highlighting (red/blue), split-screen compare mode |
-| **Smoothing** | Linear interpolation, moving average, Gaussian blur, Catmull-Rom spline |
-| **Engineering** | Real-time factor/offset/unit conversion with preview |
-| **Projects** | Save/load complete sessions including all maps, bookmarks, notes, and edit history |
-| **ECU Support** | Auto-detection for Bosch, Siemens, Delphi, Magneti Marelli, Continental, Denso |
-| **Checksums** | Automatic checksum correction framework with plugin architecture |
-| **Extensibility** | Plugin system for checksum modules, ECU definitions, import/export formats |
-| **Standards** | A2L/DAMOS map definition file support (parser included) |
-| **Interface** | Dockable ImGui layout with customizable panels, WinOLS-style shortcuts |
+PinOLS provides a focused set of tools for inspecting, editing, and analyzing ECU binaries. It is designed for performance and interactivity, offering GPU-accelerated plotting and a dockable GUI for efficient workflows.
 
----
+Key highlights:
+- High-performance single-file C++20 application
+- Cross-platform: Linux, macOS, and Windows
+- Extensible plugin architecture for checksums, ECU definitions, and formats
 
-## 📦 Dependencies
+## Features
 
-### System Packages
+- Core editing: 16-bit binary editing, inline cell edits, undo/redo history, copy/paste using tab-separated values
+- Visualization: 2D plots (ImPlot), 3D mesh viewer with orbit camera, synchronized hex editor
+- Automated map detection: 2D/3D maps, axes and table detection, map browser with metadata
+- Search: value, hex bytes, byte sequence and absolute address search with navigation
+- Analysis: file statistics, histograms, diff highlighting, split-screen compare
+- Smoothing and interpolation: linear, moving average, Gaussian, Catmull–Rom spline
+- Engineering conveniences: factor/offset/unit preview and conversion
+- Projects: save/load sessions (maps, bookmarks, notes, edit history)
+- ECU ecosystem: support for common vendors and a plugin checksum framework
+- Standards: A2L / DAMOS parser support (map definitions)
+- UI: dockable ImGui layout with customizable panels and productivity shortcuts
 
-| Distro | Command |
-|--------|---------|
-| **Arch Linux** | `sudo pacman -S gcc glfw-x11 mesa nlohmann-json` |
-| **Ubuntu/Debian** | `sudo apt install build-essential libglfw3-dev libgl1-mesa-dev nlohmann-json3-dev` |
-| **Fedora** | `sudo dnf install gcc-c++ glfw-devel mesa-libGL-devel json-devel` |
-| **macOS** | `brew install glfw nlohmann-json` |
-| **Windows** | Use vcpkg: `vcpkg install glfw3 nlohmann-json opengl` |
+## Dependencies
 
-### Bundled Source Libraries (auto-cloned)
+### System packages (examples)
 
-These are compiled directly into PinOLS — no system installation needed:
+- Arch Linux: sudo pacman -S gcc glfw-x11 mesa nlohmann-json
+- Ubuntu/Debian: sudo apt install build-essential libglfw3-dev libgl1-mesa-dev nlohmann-json3-dev
+- Fedora: sudo dnf install gcc-c++ glfw-devel mesa-libGL-devel json-devel
+- macOS: brew install glfw nlohmann-json
+- Windows: use vcpkg: vcpkg install glfw3 nlohmann-json opengl
 
-- **[Dear ImGui](https://github.com/ocornut/imgui)** — Immediate-mode GUI
-- **[ImPlot](https://github.com/epezent/implot)** — GPU-accelerated plotting
+### Bundled libraries
+PinOLS vendors a small set of libraries that are auto-cloned and built as part of the project:
 
----
+- Dear ImGui — Immediate-mode GUI (https://github.com/ocornut/imgui)
+- ImPlot — Plotting library (https://github.com/epezent/implot)
 
-## 🔧 Building from Source
+## Building from source
 
-```bash
-# 1. Clone or create your project directory
-mkdir -p ~/pinols && cd ~/pinols
+1. Clone the repository:
 
-# 2. Get ImGui and ImPlot (one-time setup)
-mkdir -p deps
-git clone --depth 1 https://github.com/ocornut/imgui.git deps/imgui
-git clone --depth 1 https://github.com/epezent/implot.git deps/implot
+   git clone https://github.com/Nedjmeddine-moh/Pinols.git
+   cd Pinols
 
-# 3. Build
-make
+2. Prepare bundled dependencies (one-time):
 
-# 4. Run
-./build/pinols
+   mkdir -p deps
+   git clone --depth 1 https://github.com/ocornut/imgui.git deps/imgui
+   git clone --depth 1 https://github.com/epezent/implot.git deps/implot
 
-Makefile Targets:
+3. Build (Makefile):
 
-| Command          | Description                                       |
-| ---------------- | ------------------------------------------------- |
-| `make`           | Compile PinOLS                                    |
-| `make run`       | Compile and launch                                |
-| `make clean`     | Remove build artifacts                            |
-| `make distclean` | Remove build + dependencies (re-clone next build) |
+   make
 
-🎮 Keyboard Shortcuts:
+4. Run the application:
 
-| Shortcut   | Action               |
-| ---------- | -------------------- |
-| `Ctrl + N` | New document         |
-| `Ctrl + O` | Open file            |
-| `Ctrl + S` | Save binary          |
-| `Ctrl + W` | Close current tab    |
-| `Ctrl + Z` | Undo                 |
-| `Ctrl + Y` | Redo                 |
-| `Ctrl + F` | Find by value        |
-| `Ctrl + H` | Find by hex          |
-| `E`        | Edit selected cell   |
-| `%`        | Value changer dialog |
+   ./build/pinols
 
-🗂️ Project Structure:
+Makefile targets:
+
+- make       — compile PinOLS
+- make run   — compile and launch
+- make clean — remove build artifacts
+- make distclean — remove build and dependencies
+
+## Project structure
 
 pinols/
-├── pinols.cpp          # Single-file application (~3000 lines)
+├── pinols.cpp          # Single-file application source
 ├── Makefile            # Build configuration
-├── README.md           # This file
+├── README.md           # Project documentation
 ├── LICENSE             # GNU GPL v3
 └── deps/
-    ├── imgui/          # Dear ImGui source
-    └── implot/         # ImPlot source
-    
-🖥️ User Interface:
+    ├── imgui/          # Dear ImGui sources
+    └── implot/         # ImPlot sources
 
-┌─────────────────────────────────────────────────────────────┐
-│  File  Edit  View  Options                    [Tab1][Tab2]  │
-├──────────┬──────────┬───────────────────────────────────────┤
-│          │          │                                       │
-│  Map     │  Text    │           2D Graph                    │
-│  Browser │  Grid    │                                       │
-│          │          │                                       │
-├──────────┤          ├───────────────────────────────────────┤
-│  Hex     │          │           3D Viewer                   │
-│  Editor  │          │         (OpenGL mesh)                 │
-│          │          │                                       │
-├──────────┴──────────┴───────────────────────────────────────┤
-│  Status: Ready | Maps: 12 | Diffs: 47 | Checksum: Valid     │
-└─────────────────────────────────────────────────────────────┘
-All panels are dockable and resizable. Drag any window title to rearrange.
+## Usage & Shortcuts
 
-🔌 Plugin Development
+Common shortcuts:
+- Ctrl+N — New document
+- Ctrl+O — Open file
+- Ctrl+S — Save binary
+- Ctrl+W — Close tab
+- Ctrl+Z — Undo
+- Ctrl+Y — Redo
+- Ctrl+F — Find by value
+- Ctrl+H — Find by hex
+- E      — Edit selected cell
 
-Plugins are C++ functors registered at runtime:
+The interface is fully dockable. Panels can be rearranged by dragging window titles.
 
-// Example: Custom checksum plugin
+## Plugin development example
+
+Plugins are plain C++ objects or functors registered at runtime. Example (illustrative):
+
+```cpp
+// Example: simple checksum plugin
+struct Plugin {
+    std::string name;
+    std::string type; // e.g. "checksum"
+    std::function<bool(std::vector<uint8_t>&)> checksum_fn;
+};
+
 Plugin my_checksum;
-my_checksum.name = "My ECU Checksum";
+my_checksum.name = "Example ECU Checksum";
 my_checksum.type = "checksum";
 my_checksum.checksum_fn = [](std::vector<uint8_t>& data) -> bool {
-    // Your algorithm here
+    // Implement checksum algorithm
     return true;
 };
-plugin_mgr.plugins.push_back(my_checksum);
-
-📜 License:
-PinOLS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License v3.0 as published by the Free Software Foundation.
-See LICENSE for the full text.
-
-🤝 Contributing
-Pull requests welcome. Areas of active development:
-[ ] FBO-based 3D viewport for proper ImGui integration
-[ ] Additional ECU profiles (Hitachi, JECS, Keihin)
-[ ] CAN bus live tuning interface
-[ ] Python scripting API
-[ ] Windows installer / macOS .app bundle
-
-🙏 Acknowledgments
-Omar Cornut for Dear ImGui
-Evan Pezent for ImPlot
-Niels Lohmann for JSON library
-The open-source tuning community
-<p align="center">
-  <sub>Built with hate for discontinued software and love for open standards.</sub>
-</p>
+plugin_mgr.plugins.push_back(std::move(my_checksum));
 ```
-To save it on your Arch machine, run:
 
-cat > ~/pinols/README.md << 'EOF'
-[paste the entire content above here]
-EOF
+## Contributing
 
-Or open nano ~/pinols/README.md, paste, and save with Ctrl+O, Enter, Ctrl+X.
+Contributions are welcome. If you plan to contribute, please:
+
+1. Open an issue to discuss large changes or new features.
+2. Fork the repository and create a branch for your work.
+3. Submit a pull request with a clear description and tests where applicable.
+
+Please follow good commit hygiene and include a short description of changes in your PR.
+
+## License
+
+This project is licensed under the GNU General Public License v3.0. See the LICENSE file for details.
+
+## Acknowledgments
+
+- Dear ImGui (Omar Cornut)
+- ImPlot (Evan Pezent)
+- nlohmann/json (Niels Lohmann)
+- The open-source tuning and ECU research communities
+
+Built as an open-source alternative to discontinued tuning software.
